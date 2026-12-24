@@ -1,24 +1,21 @@
 // Executives page — NASS OAU faculty executives (in ranking order), faculty Leadership of the House,
-// and the departmental representatives. Data lives in src/data/faculty.js (edited in the admin).
+// and each department's President. Data lives in src/data/faculty.js (edited in the admin).
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/shared/PageHero'
 import { HERO_BG } from '../data/images'
 import SectionTitle from '../components/shared/SectionTitle'
 import { ExcoSection, HouseSection } from '../components/leadership/Leadership'
+import ExcoAvatar from '../components/departments/ExcoAvatar'
 import { departments } from '../data/departments'
 import { faculty } from '../data/faculty'
 import { CURRENT_SESSION } from '../data/siteSettings'
 
 const MotionLink = motion(Link)
 
-// One NASS rep per department — names come from the shared department data (A–Z)
-const deptReps = departments.map((d) => ({
-  initials: d.rep.split(' ').map((p) => p[0]).join('').slice(0, 2),
-  name: d.rep,
-  dept: d.name,
-  slug: d.slug,
-}))
+// Each department's President (first exco in ranking order) — from the shared department data,
+// so a change in the admin shows here too
+const deptPresidents = departments.map((d) => ({ ...d.excos[0], dept: d.name, slug: d.slug }))
 
 const cardVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -57,27 +54,31 @@ export default function ExecutivesPage() {
         </div>
 
         <div className="mt-20">
-        {/* Departmental Representatives */}
-        <SectionTitle center label="Faculty Voices" title="Departmental Representatives" />
+        {/* Departmental Presidents */}
+        <SectionTitle
+          center
+          label="Faculty Voices"
+          title="Departmental Presidents"
+          subtitle="Each department's President leads its executive council and represents it at NASS."
+        />
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-          {deptReps.map((rep, i) => (
+          {deptPresidents.map((p, i) => (
             <MotionLink
-              to={`/departments/${rep.slug}`}
-              key={rep.slug}
+              to={`/departments/${p.slug}`}
+              key={p.slug}
               custom={i}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={cardVariants}
               whileHover={{ y: -2, boxShadow: '0 0 15px rgba(242,209,9,0.15)' }}
+              aria-label={`${p.name}, President of ${p.dept}`}
               className="glass rounded-xl p-4 flex items-center gap-3"
             >
-              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm flex-shrink-0">
-                {rep.initials}
-              </div>
+              <ExcoAvatar person={p} className="w-11 h-11 flex-shrink-0 text-sm" />
               <div className="min-w-0">
-                <p className="text-text-primary text-sm font-semibold truncate">{rep.name}</p>
-                <p className="text-text-muted text-xs font-mono truncate">{rep.dept}</p>
+                <p className="text-text-primary text-sm font-semibold truncate">{p.name}</p>
+                <p className="text-text-muted text-xs font-mono truncate">{p.dept}</p>
               </div>
             </MotionLink>
           ))}

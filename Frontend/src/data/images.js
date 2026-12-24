@@ -20,3 +20,8 @@ export const HERO_BG = {
 
 // Each department page tries its own photo first, then the general departments photo
 export const departmentBg = (slug) => [`${BG}/departments/${slug}.jpg`, HERO_BG.departments]
+
+// Credits shown on the page for photos whose licence requires it (see public/images/bg/CREDITS.md)
+export const HERO_CREDITS = {
+  sports: { label: 'Soft Work Photography, CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Agege_Football_Stadium.jpg' },
+}

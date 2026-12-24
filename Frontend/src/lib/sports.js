@@ -41,7 +41,7 @@ export const isHeadToHead = (sport) => !!sport && !isPlacing(sport)
 
 // Win / draw / loss from NASS's (or team A's) point of view
 export function outcome(m) {
-  if (m.status !== 'played' || m.scoreA === '' || m.scoreA == null) return null
+  if (m.status !== 'played' || m.scoreA === '' || m.scoreA == null || m.scoreB === '' || m.scoreB == null) return null
   if (m.scoreA > m.scoreB) return 'W'
   if (m.scoreA < m.scoreB) return 'L'
   return 'D'
@@ -73,11 +73,12 @@ export function teamStats(sport, matches) {
       { key: 'bronze', label: 'Bronze', value: count(3) },
     ]
   }
-  const o = played.map(outcome)
-  const sum = (k) => played.reduce((t, m) => t + (Number(m[k]) || 0), 0)
+  const scored = played.filter((m) => outcome(m))
+  const o = scored.map(outcome)
+  const sum = (k) => scored.reduce((t, m) => t + (Number(m[k]) || 0), 0)
   const words = SCORING[sport.scoring] || SCORING.goals
   return [
-    { key: 'played', label: 'Played', value: played.length },
+    { key: 'played', label: 'Played', value: scored.length },
     { key: 'wins', label: 'Wins', value: o.filter((x) => x === 'W').length },
     { key: 'draws', label: 'Draws', value: o.filter((x) => x === 'D').length },
     { key: 'losses', label: 'Losses', value: o.filter((x) => x === 'L').length },
@@ -92,11 +93,12 @@ export function departmentalStandings(departments, sports, matches, season, spor
   const rows = Object.fromEntries(departments.map((d) => [d, { department: d, p: 0, w: 0, d: 0, l: 0, pts: 0 }]))
   for (const m of results(matches, sportId, 'departmental')) {
     if (!h2h.has(m.sportId) || !rows[m.teamA] || !rows[m.teamB]) continue
+    const o = outcome(m)
+    if (!o) continue // played but no score entered
     const a = rows[m.teamA]
     const b = rows[m.teamB]
     a.p += 1
     b.p += 1
-    const o = outcome(m)
     if (o === 'W') { a.w += 1; b.l += 1 }
     else if (o === 'L') { b.w += 1; a.l += 1 }
     else { a.d += 1; b.d += 1 }
@@ -156,7 +158,7 @@ export function createSportsSeed(now = new Date()) {
     stage: extra.stage || '', scoreA: scoreA ?? '', scoreB: scoreB ?? '', placing: extra.placing ?? '',
   })
   const dept = (sportId, teamA, teamB, date, scoreA, scoreB, extra = {}) => ({
-    id: mid(), sportId, competition: 'departmental', status: scoreA === null ? 'upcoming' : 'played',
+    id: mid(), sportId, competition: 'departmental', status: scoreA == null ? 'upcoming' : 'played',
     teamA, teamB, date: day(date), time: extra.time || '16:00', venue: extra.venue || 'Main Bowl',
     stage: extra.stage || 'Group stage', scoreA: scoreA ?? '', scoreB: scoreB ?? '', placing: '',
   })

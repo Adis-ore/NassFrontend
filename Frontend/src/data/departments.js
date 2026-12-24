@@ -3,6 +3,7 @@
 //
 // NOTE: exco / house names and emails are SAMPLE DATA for layout only. Replace them with the
 // real departmental executives and honourables (or load them from the backend once it exists).
+import { withLeadershipPhotos } from '../lib/samplePhotos'
 import {
   RiRadarLine,
   RiFlaskLine,
@@ -89,7 +90,7 @@ function sampleLeadership(seed, deptName) {
   })
   const houseLeaders = HOUSE_LEADERSHIP_ROLES.map((role) => ({ role, ...samplePerson(seed, k++) }))
   const honourables = Array.from({ length: HONOURABLES_PER_DEPARTMENT }, () => samplePerson(seed, k++))
-  return { excos, houseLeaders, honourables }
+  return withLeadershipPhotos({ excos, houseLeaders, honourables }, seed - 1)
 }
 
 const DEPARTMENTS = [
@@ -107,7 +108,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Enzymology', 'Metabolism', 'Molecular Biology', 'Clinical Biochemistry', 'Nutritional Biochemistry'],
     students: 275,
-    rep: 'Femi Ogunleye',
     color: 'from-olive/10 to-surface',
   },
   {
@@ -124,7 +124,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Plant Physiology', 'Taxonomy', 'Ecology', 'Plant Genetics', 'Ethnobotany'],
     students: 195,
-    rep: 'Kola Adeyinka',
     color: 'from-olive/15 to-surface',
   },
   {
@@ -141,7 +140,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Organic Chemistry', 'Inorganic Chemistry', 'Physical Chemistry', 'Analytical Chemistry', 'Industrial Chemistry'],
     students: 290,
-    rep: 'Blessing Okafor',
     color: 'from-olive/10 to-surface',
   },
   {
@@ -158,7 +156,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Mineralogy & Petrology', 'Structural Geology', 'Seismology', 'Hydrogeology', 'Exploration Geophysics'],
     students: 415,
-    rep: 'Tunde Afolabi',
     color: 'from-olive/25 to-surface',
   },
   {
@@ -175,7 +172,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Real & Complex Analysis', 'Abstract Algebra', 'Differential Equations', 'Numerical Analysis', 'Mathematical Modelling'],
     students: 260,
-    rep: 'Seun Adebola',
     color: 'from-gold/20 to-surface',
   },
   {
@@ -192,7 +188,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Medical Microbiology', 'Immunology', 'Food Microbiology', 'Industrial Microbiology', 'Environmental Microbiology'],
     students: 280,
-    rep: 'Ngozi Eze',
     color: 'from-gold/15 to-surface',
   },
   {
@@ -209,7 +204,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Quantum Mechanics', 'Electromagnetism', 'Solid State Physics', 'Electronics', 'Astrophysics'],
     students: 340,
-    rep: 'Olumide Adeyemi',
     color: 'from-gold/20 to-surface',
   },
   {
@@ -226,7 +220,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Probability Theory', 'Statistical Inference', 'Sampling Methods', 'Regression Analysis', 'Data Science'],
     students: 245,
-    rep: 'Emeka Uchenna',
     color: 'from-gold/15 to-surface',
   },
   {
@@ -243,7 +236,6 @@ const DEPARTMENTS = [
     ],
     focus: ['Animal Physiology', 'Entomology', 'Parasitology', 'Ecology', 'Wildlife Conservation'],
     students: 210,
-    rep: 'Amaka Onuoha',
     color: 'from-gold/20 to-surface',
   },
 ]

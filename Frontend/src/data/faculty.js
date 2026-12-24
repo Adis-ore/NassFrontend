@@ -2,6 +2,7 @@
 // Edited in the admin under "Faculty Leadership". Until the backend is connected, keep this in
 // sync by hand. NOTE: names, emails and bios here are SAMPLE DATA.
 import { EXCO_ROLES, HOUSE_LEADERSHIP_ROLES, ROLE_DUTIES } from './departments'
+import { withLeadershipPhotos, FACULTY_PHOTO_OFFSET } from '../lib/samplePhotos'
 
 // Faculty versions of role descriptions where they differ from a department's
 const FACULTY_DUTIES = {
@@ -39,23 +40,25 @@ const toEmail = (name) => `${name.split(' ').join('.')}@example.com`.toLowerCase
 export const faculty = {
   slug: 'faculty',
   name: 'NASS OAU',
-  excos: EXCO_ROLES.map(({ role }, i) => {
-    const [name, department, level] = EXCOS[i]
-    const first = name.split(' ')[0]
-    return {
-      role,
-      name,
-      department,
-      level,
-      email: toEmail(name),
-      phone: null,
-      photo: null,
-      bio: `${first} is a ${level} ${department} student serving NASSITES across all nine departments as ${role}.`,
-      duties: FACULTY_DUTIES[role] || ROLE_DUTIES[role],
-    }
-  }),
-  houseLeaders: HOUSE_LEADERSHIP_ROLES.map((role, i) => {
-    const [name, department] = HOUSE[i]
-    return { role, name, department, email: toEmail(name), photo: null }
-  }),
+  ...withLeadershipPhotos({
+    excos: EXCO_ROLES.map(({ role }, i) => {
+      const [name, department, level] = EXCOS[i]
+      const first = name.split(' ')[0]
+      return {
+        role,
+        name,
+        department,
+        level,
+        email: toEmail(name),
+        phone: null,
+        photo: null,
+        bio: `${first} is a ${level} ${department} student serving NASSITES across all nine departments as ${role}.`,
+        duties: FACULTY_DUTIES[role] || ROLE_DUTIES[role],
+      }
+    }),
+    houseLeaders: HOUSE_LEADERSHIP_ROLES.map((role, i) => {
+      const [name, department] = HOUSE[i]
+      return { role, name, department, email: toEmail(name), photo: null }
+    }),
+}, FACULTY_PHOTO_OFFSET),
 }

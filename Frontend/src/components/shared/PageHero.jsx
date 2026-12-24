@@ -6,7 +6,7 @@ import BgImage from './BgImage'
 
 const formulas = ['y=mx+c', 'E=mc²', 'F=ma', 'PV=nRT', 'λν=c', 'ΔG=ΔH-TΔS']
 
-export default function PageHero({ title, subtitle, breadcrumbs = [], image }) {
+export default function PageHero({ title, subtitle, breadcrumbs = [], image, imageCredit }) {
   return (
     <section className="relative min-h-[42vh] flex items-center justify-center overflow-hidden"
       style={{ background: 'linear-gradient(160deg, #FCFCEC 0%, #F8F8DC 50%, #EFEFC8 100%)' }}
@@ -41,6 +41,18 @@ export default function PageHero({ title, subtitle, breadcrumbs = [], image }) {
         style={{ background: 'rgba(242,209,9,0.07)' }} />
       <div className="absolute bottom-0 right-1/4 w-48 h-48 rounded-full blur-3xl"
         style={{ background: 'rgba(35,102,26,0.05)' }} />
+
+      {/* Credit line for photos whose licence asks for one */}
+      {imageCredit && (
+        <a
+          href={imageCredit.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-2 right-3 z-10 font-mono text-[10px] text-nass-black/45 hover:text-nass-black/70"
+        >
+          Photo: {imageCredit.label}
+        </a>
+      )}
 
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto py-20">
         {/* Breadcrumb */}

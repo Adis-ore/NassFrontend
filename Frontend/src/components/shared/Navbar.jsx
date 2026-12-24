@@ -21,6 +21,8 @@ const aboutLinks = [
   { label: 'Alumni', href: '/alumni' },
   { label: 'Contact', href: '/contact' },
 ]
+// The desktop bar already has its own Contact button, so its About menu leaves Contact out
+const desktopAboutLinks = aboutLinks.filter((l) => l.href !== '/contact')
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -101,7 +103,7 @@ export default function Navbar() {
                         borderColor: 'rgba(35,102,26,0.25)',
                       }}
                     >
-                      {aboutLinks.map((l) => (
+                      {desktopAboutLinks.map((l) => (
                         <Link
                           key={l.href}
                           to={l.href}
