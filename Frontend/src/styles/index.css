@@ -245,3 +245,7 @@ body {
   user-select: none;
   pointer-events: none;
 }
+
+/* Swipe rows (filters) without a visible scrollbar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

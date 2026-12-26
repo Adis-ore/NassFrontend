@@ -18,6 +18,7 @@ const navLinks = [
 const aboutLinks = [
   { label: 'About NASS', href: '/about' },
   { label: 'Executives', href: '/executives' },
+  { label: 'Spotlight', href: '/spotlight' },
   { label: 'Alumni', href: '/alumni' },
   { label: 'Contact', href: '/contact' },
 ]

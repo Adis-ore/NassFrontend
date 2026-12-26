@@ -28,9 +28,12 @@ export default function BlogPreview() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle title="Latest from NASS" />
 
-        {/* Always one row of three; on phones each card shows just the picture, category and a
-            short, readable title (3 lines) */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
+        {/* One line on every screen: on phones a swipeable row of full-size cards (the next card
+            peeks in), from tablets up a row of three */}
+        <div
+          className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2"
+          style={{ scrollbarWidth: 'none' }}
+        >
           {posts.map((post, i) => (
             <MotionLink
               to={`/blog/${post.slug}`}
@@ -41,22 +44,22 @@ export default function BlogPreview() {
               viewport={{ once: true, margin: '-60px' }}
               variants={cardVariants}
               whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              className="glass rounded-xl overflow-hidden flex flex-col min-w-0 border border-transparent hover:border-primary/30 transition-colors group"
+              className="glass rounded-xl overflow-hidden flex flex-col min-w-0 w-[80%] sm:w-[60%] md:w-auto shrink-0 snap-start border border-transparent hover:border-primary/30 transition-colors group"
             >
               {/* Image placeholder */}
-              <PostCover post={post} className="h-20 sm:h-32 md:h-44" iconClass="w-8 h-8 sm:w-12 sm:h-12 md:w-16 md:h-16" />
+              <PostCover post={post} className="h-44" iconClass="w-16 h-16" />
 
               {/* Content */}
-              <div className="p-2.5 sm:p-4 md:p-5 flex flex-col flex-1 min-w-0">
-                <span className="bg-primary/10 text-primary font-mono text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded inline-block w-fit max-w-full truncate">
+              <div className="p-5 flex flex-col flex-1 min-w-0">
+                <span className="bg-primary/10 text-primary font-mono text-xs px-2 py-0.5 rounded inline-block w-fit max-w-full truncate">
                   {post.category}
                 </span>
 
-                <h3 className="font-body sm:font-display text-[13px] sm:text-sm md:text-base font-bold text-text-primary mt-1.5 sm:mt-2 leading-snug line-clamp-3 md:line-clamp-2 break-words group-hover:text-primary transition-colors">
+                <h3 className="font-display text-base font-bold text-text-primary mt-2 leading-snug line-clamp-2 break-words group-hover:text-primary transition-colors">
                   {post.title}
                 </h3>
 
-                <div className="hidden md:flex gap-3 mt-2 text-text-muted text-xs">
+                <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-text-muted text-xs">
                   <span className="flex items-center gap-1">
                     <RiCalendarLine size={13} />
                     {post.date}
@@ -68,7 +71,7 @@ export default function BlogPreview() {
                 </div>
 
 
-                <span className="hidden md:flex text-primary text-sm items-center gap-1 mt-auto pt-3 group-hover:gap-2 transition-all duration-200 w-fit">
+                <span className="flex text-primary text-sm items-center gap-1 mt-auto pt-3 group-hover:gap-2 transition-all duration-200 w-fit">
                   Read More <RiArrowRightLine size={15} />
                 </span>
               </div>

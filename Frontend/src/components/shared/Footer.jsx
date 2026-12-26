@@ -9,6 +9,7 @@ const quickLinks = [
   { label: 'Departments', href: '/departments' },
   { label: 'Blog', href: '/blog' }, { label: 'Events', href: '/events' },
   { label: 'Resources', href: '/resources' }, { label: 'Gallery', href: '/gallery' },
+  { label: 'Spotlight', href: '/spotlight' },
 ]
 
 

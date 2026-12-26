@@ -57,7 +57,13 @@ function ListView({ activeTypes }) {
             <div className="flex flex-col gap-4">
               {group.map((event, i) => (
                 <AnimatedSection key={event.id} delay={i * 0.07}>
-                  <div className="relative glass rounded-xl p-5 flex gap-5 items-start hover:border-primary/30 border border-transparent transition-all duration-300 group">
+                  <div className="relative glass rounded-xl overflow-hidden flex flex-col sm:flex-row hover:border-primary/30 border border-transparent transition-all duration-300 group">
+                    {/* Picture fills the card: a banner on phones, a full-height panel on wider screens */}
+                    {event.image && (
+                      <EventCover event={event} className="h-40 sm:h-auto sm:min-h-[150px] sm:w-56 shrink-0" />
+                    )}
+
+                    <div className="p-5 flex gap-5 items-start flex-1 min-w-0">
                     {/* Date block */}
                     <div className="flex-shrink-0 text-center min-w-[52px]">
                       <div className="gradient-text font-display text-3xl font-bold leading-none">
@@ -67,11 +73,6 @@ function ListView({ activeTypes }) {
                         {event.month}
                       </div>
                     </div>
-
-                    {/* Picture, when the event has one */}
-                    {event.image && (
-                      <EventCover event={event} className="w-20 h-16 sm:w-32 sm:h-24 rounded-lg flex-shrink-0" />
-                    )}
 
                     {/* Content */}
                     <div className="flex-1 min-w-0">
@@ -111,6 +112,7 @@ function ListView({ activeTypes }) {
                       ) : (
                         <RiArrowRightSLine size={22} className="text-text-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all" aria-hidden="true" />
                       )}
+                    </div>
                     </div>
                   </div>
                 </AnimatedSection>

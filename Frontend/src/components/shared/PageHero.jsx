@@ -7,6 +7,7 @@ import BgImage from './BgImage'
 const formulas = ['y=mx+c', 'E=mc²', 'F=ma', 'PV=nRT', 'λν=c', 'ΔG=ΔH-TΔS']
 
 export default function PageHero({ title, subtitle, breadcrumbs = [], image, imageCredit }) {
+  const trail = breadcrumbs.filter((b) => b.href)
   return (
     <section className="relative min-h-[42vh] flex items-center justify-center overflow-hidden"
       style={{ background: 'linear-gradient(160deg, #FCFCEC 0%, #F8F8DC 50%, #EFEFC8 100%)' }}
@@ -56,7 +57,9 @@ export default function PageHero({ title, subtitle, breadcrumbs = [], image, ima
 
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto py-20">
         {/* Breadcrumb */}
-        {breadcrumbs.length > 0 && (
+        {/* Breadcrumb trail back to the parent pages only. The current page isn't repeated
+            (the title right below already says it), and top-level pages show no trail. */}
+        {trail.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -64,13 +67,10 @@ export default function PageHero({ title, subtitle, breadcrumbs = [], image, ima
             className="flex items-center justify-center gap-1 mb-4 font-mono text-xs text-nass-black/40"
           >
             <Link to="/" className="hover:text-olive transition-colors">HOME</Link>
-            {breadcrumbs.map((b, i) => (
-              <span key={i} className="flex items-center gap-1">
+            {trail.map((b) => (
+              <span key={b.href} className="flex items-center gap-1">
                 <RiArrowRightSLine className="text-olive/60" />
-                {b.href
-                  ? <Link to={b.href} className="hover:text-olive transition-colors">{b.label.toUpperCase()}</Link>
-                  : <span className="text-olive">{b.label.toUpperCase()}</span>
-                }
+                <Link to={b.href} className="hover:text-olive transition-colors">{b.label.toUpperCase()}</Link>
               </span>
             ))}
           </motion.div>

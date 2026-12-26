@@ -103,13 +103,9 @@ export default function EventDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8">
           {/* About */}
           <AnimatedSection>
-            {/* The full poster / flyer, uncropped */}
+            {/* The full poster / flyer at its own shape, filling the column width */}
             {event.image && (
-              <EventCover
-                event={event}
-                className="w-full aspect-[16/10] rounded-2xl border border-border mb-6"
-                imgClassName="object-contain"
-              />
+              <EventCover event={event} natural className="rounded-2xl border border-border mb-6" />
             )}
             <span className={`font-mono text-xs uppercase px-2 py-0.5 rounded border ${TYPE_BADGE[event.type] ?? ''}`}>
               {event.type}

@@ -33,8 +33,8 @@ export default function AboutSnapshot() {
     <section className="section-pad">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className="grid grid-cols-[2fr_3fr] lg:grid-cols-2 gap-x-4 sm:gap-x-8 lg:gap-x-16 gap-y-5 sm:gap-y-8 items-center
-            [grid-template-areas:'title_title'_'photo_text'_'hl_hl']
+          className="grid grid-cols-[3fr_2fr] sm:grid-cols-2 gap-x-3 sm:gap-x-8 lg:gap-x-16 gap-y-5 sm:gap-y-8 items-center
+            [grid-template-areas:'title_title'_'photo_text'_'hl_hl'_'cta_cta']
             lg:[grid-template-areas:'title_title'_'photo_text'_'photo_hl']"
         >
           {/* Title — one line, spanning the photo and the text */}
@@ -66,7 +66,7 @@ export default function AboutSnapshot() {
               lead, compete and connect with the scientists before and after you.
             </p>
 
-            <Link to="/about" className="btn-gold w-fit !text-[11px] sm:!text-xs !px-4 !py-2 sm:!px-6 sm:!py-3">
+            <Link to="/about" className="max-sm:!hidden btn-gold w-fit !text-xs !px-6 !py-3 whitespace-nowrap">
               Learn More →
             </Link>
           </AnimatedSection>
@@ -92,6 +92,11 @@ export default function AboutSnapshot() {
               )
             })}
           </div>
+
+          {/* Phones: Learn More gets its own row under the highlights */}
+          <Link to="/about" className="sm:!hidden [grid-area:cta] justify-self-center btn-gold !text-[11px] !px-6 !py-2.5 whitespace-nowrap">
+            Learn More →
+          </Link>
         </div>
       </div>
     </section>

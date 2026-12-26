@@ -24,6 +24,7 @@ const ExecutivesPage = lazy(() => import('./pages/ExecutivesPage'))
 const ResourcesPage = lazy(() => import('./pages/ResourcesPage'))
 const SportsPage = lazy(() => import('./pages/SportsPage'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage'))
+const SpotlightPage = lazy(() => import('./pages/SpotlightPage'))
 const AlumniPage = lazy(() => import('./pages/AlumniPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
@@ -51,6 +52,7 @@ export default function App() {
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/sports" element={<SportsPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/spotlight" element={<SpotlightPage />} />
             <Route path="/alumni" element={<AlumniPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFoundPage />} />

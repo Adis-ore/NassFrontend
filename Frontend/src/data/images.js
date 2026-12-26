@@ -14,6 +14,8 @@ export const HERO_BG = {
   gallery: `${BG}/gallery.jpg`,
   alumni: `${BG}/alumni.jpg`,
   contact: `${BG}/contact.jpg`,
+  // No photo of its own yet: uses the About photo until spotlight.jpg is added
+  spotlight: [`${BG}/spotlight.jpg`, `${BG}/about.jpg`],
   newsletter: `${BG}/newsletter.jpg`,
   getInvolved: `${BG}/get-involved.jpg`,
 }

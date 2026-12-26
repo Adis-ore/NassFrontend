@@ -2,9 +2,22 @@
 // load — get a branded placeholder with the event's date, so cards always line up.
 import { useState } from 'react'
 
-export default function EventCover({ event, className = '', imgClassName = 'object-cover' }) {
+// natural: the picture keeps its own shape at full width (no cropping and no empty bands).
+export default function EventCover({ event, className = '', imgClassName = 'object-cover', natural = false }) {
   const [failed, setFailed] = useState(false)
   const showImage = event.image && !failed
+
+  if (natural && showImage) {
+    return (
+      <img
+        src={event.image}
+        alt={`${event.name} event picture`}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className={`block w-full h-auto ${className}`}
+      />
+    )
+  }
 
   return (
     <div className={`relative overflow-hidden bg-surface-2 ${className}`}>
