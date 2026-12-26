@@ -20,7 +20,7 @@ export default function GalleryTeaser() {
     <AnimatedSection>
       <section className="section-pad bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionTitle label="Memories" title="NASS in Pictures" />
+          <SectionTitle title="NASS in Pictures" />
 
           {/* Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

@@ -55,7 +55,7 @@ export default function NotFoundPage() {
 
         {/* Subtle tagline */}
         <p className="font-mono text-xs text-text-muted mt-10 tracking-widest uppercase">
-          NASS OAU — Science for Research and Integrated Development
+          NASS OAU: Science for Research and Integrated Development
         </p>
       </motion.div>
     </div>

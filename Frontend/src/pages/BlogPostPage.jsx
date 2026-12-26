@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  RiImageLine,
   RiCalendarLine,
   RiTimeLine,
   RiArrowLeftLine,
@@ -16,6 +15,7 @@ import { FaWhatsapp } from 'react-icons/fa'
 import { useState } from 'react'
 
 import PageHero from '../components/shared/PageHero'
+import PostCover from '../components/blog/PostCover'
 import { HERO_BG } from '../data/images'
 import AnimatedSection from '../components/shared/AnimatedSection'
 import { BLOG_POSTS } from '../data/posts'
@@ -36,7 +36,7 @@ function CategoryBadge({ category }) {
   const colors = categoryColor[category] || 'text-text-muted border-white/10'
   return (
     <span
-      className={`font-mono text-[10px] uppercase tracking-widest border rounded-full px-2.5 py-0.5 inline-block ${colors}`}
+      className={`font-mono text-[10px] uppercase tracking-widest border rounded-full px-2.5 py-0.5 inline-block self-start w-fit ${colors}`}
     >
       {category}
     </span>
@@ -101,7 +101,7 @@ export default function BlogPostPage() {
       transition={{ duration: 0.5 }}
     >
       <PageHero
-        image={HERO_BG.blog}
+        image={post.cover ? [post.cover, HERO_BG.blog] : HERO_BG.blog}
         title={post.title}
         breadcrumbs={[
           { label: 'Blog', href: '/blog' },
@@ -126,9 +126,7 @@ export default function BlogPostPage() {
           <main className="flex-1 min-w-0">
             {/* Hero image placeholder */}
             <AnimatedSection delay={0.1}>
-              <div className="glass rounded-2xl h-64 flex items-center justify-center bg-gradient-to-br from-primary/10 to-card mb-8 border border-white/5">
-                <RiImageLine size={64} className="text-primary/20" />
-              </div>
+              <PostCover post={post} className="rounded-2xl h-56 sm:h-80 mb-8 border border-border" iconClass="w-16 h-16" />
             </AnimatedSection>
 
             {/* Meta row */}
@@ -194,7 +192,7 @@ export default function BlogPostPage() {
                 <p className="text-text-muted leading-relaxed mb-4">
                   Among the standout presentations was a paper by a 300-level Chemistry student
                   on the synthesis of novel antimicrobial compounds derived from Nigerian
-                  medicinal plants — a study that earned a standing ovation from the audience
+                  medicinal plants, a study that earned a standing ovation from the audience
                   and drew interest from two visiting pharmaceutical researchers. The Physics
                   department showcased a custom-built spectrometer constructed entirely from
                   locally sourced components, demonstrating that impactful science does not
@@ -228,7 +226,7 @@ export default function BlogPostPage() {
                 <p className="text-text-muted leading-relaxed">
                   The 2026 edition is already being discussed, with proposals to include an
                   inter-university component that would invite representatives from other
-                  faculties of science across Nigeria — a move that would cement OAU's
+                  faculties of science across Nigeria, a move that would cement OAU's
                   position as a hub of student-led scientific innovation on the continent.
                 </p>
               </article>

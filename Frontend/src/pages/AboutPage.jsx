@@ -96,7 +96,7 @@ export default function AboutPage() {
       <section className="section-pad">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <AnimatedSection>
-            <SectionTitle label="Who We Are" title="One association for every NASSITE" />
+            <SectionTitle title="One association for every NASSITE" />
             <div className="-mt-4 space-y-4">
               {INTRO.map((p) => (
                 <p key={p.slice(0, 20)} className="text-nass-black/60 leading-relaxed">{p}</p>
@@ -138,7 +138,7 @@ export default function AboutPage() {
       {/* ── Mission & vision ───────────────────────────────────────── */}
       <section className="section-pad bg-surface overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionTitle center label="Why We Exist" title="Mission & Vision" />
+          <SectionTitle center title="Mission & Vision" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <AnimatedSection>
               <article className="h-full rounded-2xl bg-nass-black text-white p-8 relative overflow-hidden">
@@ -186,7 +186,7 @@ export default function AboutPage() {
       {/* ── What we do ─────────────────────────────────────────────── */}
       <section className="section-pad">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionTitle center label="What We Do" title="Serving NASSITES all session long" />
+          <SectionTitle center title="Serving NASSITES all session long" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PILLARS.map((p, i) => {
               const Icon = PILLAR_ICONS[p.key]
@@ -222,7 +222,6 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             center
-            label="Our Structure"
             title="How NASS is run"
             subtitle="Like a government: an executive that acts, a house that legislates and departments that bring it close to every student."
           />
@@ -257,7 +256,7 @@ export default function AboutPage() {
       {/* ── Departments ────────────────────────────────────────────── */}
       <section className="section-pad">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionTitle center label="Our Departments" title={`${departments.length} departments, one faculty`} />
+          <SectionTitle center title={`${departments.length} departments, one faculty`} />
           <AnimatedSection className="flex flex-wrap justify-center gap-3">
             {departments.map((d) => (
               <Link
@@ -293,7 +292,7 @@ export default function AboutPage() {
             />
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
-            <SectionTitle label="Our Badge" title="What the NASS badge stands for" />
+            <SectionTitle title="What the NASS badge stands for" />
             <dl className="-mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
               {BADGE_PARTS.map((b) => (
                 <div key={b.title} className="border-l-2 border-gold pl-4">

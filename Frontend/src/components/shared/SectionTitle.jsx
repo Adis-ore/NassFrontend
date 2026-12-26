@@ -1,14 +1,9 @@
-// Section title — Space Mono label, Orbitron heading, gold underline bar
+// Section title: Orbitron heading, optional subtitle, gold underline bar
 import AnimatedSection from './AnimatedSection'
 
-export default function SectionTitle({ label, title, subtitle, center = false }) {
+export default function SectionTitle({ title, subtitle, center = false }) {
   return (
     <AnimatedSection className={`mb-12 ${center ? 'text-center' : ''}`}>
-      {label && (
-        <p className="font-mono text-olive text-xs tracking-widest mb-3 uppercase">
-          // {label}
-        </p>
-      )}
       <h2 className="font-display text-3xl md:text-4xl font-bold text-nass-black mb-4 leading-tight">
         {title}
       </h2>

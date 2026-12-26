@@ -1,5 +1,7 @@
 // Events — shared by the home page, /events and /events/:slug. Managed in the admin (Events) once
-// the backend is connected; the Director of Socials can attach a ticket link (ticketUrl). SAMPLE CONTENT.
+// the backend is connected; the Director of Socials can attach a ticket link (ticketUrl).
+// `image` (optional) is the event's poster, flyer or photo — uploaded in the admin. SAMPLE CONTENT:
+// the sample events reuse site photos from /images/bg/ just to preview the layout.
 export const EVENTS = [
   {
     id: 1,
@@ -8,6 +10,7 @@ export const EVENTS = [
     year: '2025',
     name: 'NASS Science Quiz Championship',
     slug: 'nass-science-quiz-championship',
+    image: '/images/bg/events.jpg',
     type: 'Academic',
     location: 'Senate Building, OAU',
     time: '10:00 AM',
@@ -18,7 +21,7 @@ export const EVENTS = [
     day: '10',
     month: 'Jun',
     year: '2025',
-    name: 'Sports Day — Registration Deadline',
+    name: 'Sports Day: Registration Deadline',
     slug: 'sports-day-registration-deadline',
     type: 'Sports',
     location: 'NASS Secretariat',
@@ -32,6 +35,7 @@ export const EVENTS = [
     year: '2025',
     name: 'Departmental Games Opening Ceremony',
     slug: 'departmental-games-opening-ceremony',
+    image: '/images/bg/sports.jpg',
     type: 'Sports',
     location: 'OAU Sports Complex',
     time: '9:00 AM',
@@ -67,12 +71,13 @@ export const EVENTS = [
     day: '05',
     month: 'Jul',
     year: '2025',
-    name: 'NASS Week 2025 — Opening Day',
+    name: 'NASS Week 2025: Opening Day',
+    image: '/images/bg/home-hero.jpg',
     slug: 'nass-week-2025-opening-day',
     type: 'Academic',
     location: 'Faculty of Sciences, OAU',
     time: '8:00 AM',
-    desc: 'The flagship annual NASS Week kicks off with the theme "Science Without Borders" — 5 days of lectures, competitions, and exhibitions.',
+    desc: 'The flagship annual NASS Week kicks off with the theme "Science Without Borders": 5 days of lectures, competitions, and exhibitions.',
   },
   {
     id: 7,
@@ -92,6 +97,7 @@ export const EVENTS = [
     month: 'Jul',
     year: '2025',
     name: 'NASS Annual Dinner & Awards Night',
+    image: '/images/bg/gallery.jpg',
     slug: 'nass-annual-dinner-awards-night',
     ticketUrl: 'https://example.com/tickets/nass-dinner',
     type: 'Cultural',

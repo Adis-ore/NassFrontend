@@ -20,14 +20,14 @@ import AnimatedSection from '../components/shared/AnimatedSection'
 // SAMPLE DATA.
 const GALLERY_ITEMS = [
   { id: 1,  title: 'NASS Week 2024 Opening Ceremony', category: 'Events', event: 'NASS Week 2024', location: 'Faculty of Science, OAU', date: 'Jul 2024' },
-  { id: 2,  title: 'Science Quiz Finals — Chemistry vs Physics', category: 'Events', event: 'NASS Science Quiz Championship', eventSlug: 'nass-science-quiz-championship', location: 'Senate Building, OAU', date: 'Jun 2024' },
+  { id: 2,  title: 'Science Quiz Finals: Chemistry vs Physics', category: 'Events', event: 'NASS Science Quiz Championship', eventSlug: 'nass-science-quiz-championship', location: 'Senate Building, OAU', date: 'Jun 2024' },
   { id: 3,  title: 'NASS Football Team Victory', category: 'Sports', event: 'Inter-Faculty Games 2024', location: 'OAU Sports Complex', date: 'Mar 2024' },
   { id: 4,  title: 'Athletics Day 2024', category: 'Sports', event: 'NASS Departmental Games', eventSlug: 'departmental-games-opening-ceremony', location: 'OAU Sports Complex', date: 'Jun 2024' },
   { id: 5,  title: 'Chemistry Lab Open Day', category: 'Departments', event: 'Chemistry Open Day', location: 'Department of Chemistry', date: 'May 2024' },
   { id: 6,  title: 'Geology Field Mapping Exercise', category: 'Departments', location: 'Ile-Ife outcrops', date: 'Apr 2024' },
   { id: 7,  title: 'NASS Executive Inauguration 2024', category: 'Executives', event: 'Executive Inauguration', location: 'Oduduwa Hall, OAU', date: 'Sep 2024' },
   { id: 8,  title: "President's Valedictory Address", category: 'Executives', event: 'NASS Dinner & Awards Night', eventSlug: 'nass-annual-dinner-awards-night', location: 'UITH Conference Hall, Ile-Ife', date: 'Jul 2024' },
-  { id: 9,  title: 'Morning Lectures — Faculty Atrium', category: 'Campus Life', location: 'Faculty Atrium, OAU', date: 'Feb 2024' },
+  { id: 9,  title: 'Morning Lectures, Faculty Atrium', category: 'Campus Life', location: 'Faculty Atrium, OAU', date: 'Feb 2024' },
   { id: 10, title: 'NASS Dinner & Awards Night', category: 'Events', event: 'NASS Dinner & Awards Night', eventSlug: 'nass-annual-dinner-awards-night', location: 'UITH Conference Hall, Ile-Ife', date: 'Jul 2024' },
   { id: 11, title: 'Basketball Championship Finals', category: 'Sports', event: 'NASS Departmental Games', eventSlug: 'departmental-games-opening-ceremony', location: 'OAU Sports Complex', date: 'Jun 2024' },
   { id: 12, title: 'Biochemistry Research Showcase', category: 'Departments', event: 'Annual Science Exhibition', eventSlug: 'annual-science-exhibition', location: 'Faculty Atrium, OAU', date: 'Jul 2024' },
@@ -109,7 +109,7 @@ export default function GalleryPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 section-pad">
-        <SectionTitle label="Visual Archive" title="Photo Gallery" />
+        <SectionTitle title="Photo Gallery" />
 
         {/* ── Filter Tabs ───────────────────────────────────────────────── */}
         <AnimatedSection delay={0.05}>

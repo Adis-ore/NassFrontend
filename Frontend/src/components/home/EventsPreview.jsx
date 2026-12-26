@@ -12,6 +12,7 @@ import {
 import AnimatedSection from '../shared/AnimatedSection'
 import SectionTitle from '../shared/SectionTitle'
 import { EVENTS } from '../../data/events'
+import EventCover from '../events/EventCover'
 
 const MotionLink = motion(Link)
 
@@ -70,7 +71,7 @@ export default function EventsPreview() {
     <section className="section-pad bg-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4">
-          <SectionTitle label="What's Coming" title="Upcoming Events" />
+          <SectionTitle title="Upcoming Events" />
           <div className="hidden sm:flex items-center gap-2 mb-12">
             <ScrollButton dir="left" disabled={edges.start} onClick={() => scrollBy(-1)} />
             <ScrollButton dir="right" disabled={edges.end} onClick={() => scrollBy(1)} />
@@ -89,8 +90,11 @@ export default function EventsPreview() {
                 key={event.slug}
                 to={`/events/${event.slug}`}
                 whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                className="glass rounded-xl p-5 w-[260px] flex flex-col shrink-0 snap-start border border-transparent hover:border-primary/30 transition-colors group"
+                className="glass rounded-xl p-5 w-[260px] flex flex-col shrink-0 snap-start border border-transparent hover:border-primary/30 transition-colors group overflow-hidden"
               >
+                {/* Picture (or placeholder) across the top of the card */}
+                <EventCover event={event} className="-mx-5 -mt-5 mb-4 h-32" />
+
                 {/* Date block */}
                 <div className="flex items-start justify-between">
                   <div className="flex flex-col leading-none">

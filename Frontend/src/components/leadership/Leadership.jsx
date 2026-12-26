@@ -23,14 +23,14 @@ const cardVariants = {
 }
 
 // `unit` = { slug, name } of the department or the faculty (used for animation ids and labels)
-export function ExcoSection({ unit, excos, label, title, subtitle }) {
+export function ExcoSection({ unit, excos, title, subtitle }) {
   const [president, ...rest] = excos
   const [selected, setSelected] = useState(null)
   const close = useCallback(() => setSelected(null), [])
 
   return (
     <section>
-      <SectionTitle center label={label} title={title} subtitle={subtitle} />
+      <SectionTitle center title={title} subtitle={subtitle} />
 
       {/* President */}
       <AnimatedSection className="flex justify-center mb-10">
@@ -127,10 +127,10 @@ function HouseCard({ person, role, index }) {
   )
 }
 
-export function HouseSection({ leaders, label = 'The House', title = 'Leadership of the House', subtitle }) {
+export function HouseSection({ leaders, title = 'Leadership of the House', subtitle }) {
   return (
     <section>
-      <SectionTitle center label={label} title={title} subtitle={subtitle} />
+      <SectionTitle center title={title} subtitle={subtitle} />
       <div className="flex flex-wrap justify-center gap-4">
         {leaders.map((p, i) => <HouseCard key={p.role} person={p} role={p.role} index={i} />)}
       </div>
@@ -141,7 +141,7 @@ export function HouseSection({ leaders, label = 'The House', title = 'Leadership
 export function HonourablesSection({ members, subtitle }) {
   return (
     <section>
-      <SectionTitle center label="Members of the House" title="Honourables" subtitle={subtitle} />
+      <SectionTitle center title="Honourables" subtitle={subtitle} />
       <div className="flex flex-wrap justify-center gap-4">
         {members.map((p, i) => <HouseCard key={p.email || i} person={p} index={i} />)}
       </div>

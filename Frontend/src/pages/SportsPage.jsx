@@ -181,7 +181,6 @@ function DepartmentalGames() {
   return (
     <AnimatedSection delay={0.1}>
       <SectionTitle
-        label="Departmental Games"
         title="Departmental Games Table"
         subtitle={`NASS departments competing against each other. Win ${SEASON.pointsForWin} points, draw ${SEASON.pointsForDraw}.`}
       />

@@ -89,9 +89,9 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-olive/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-mono text-xs text-olive/70">
-            &copy; {new Date().getFullYear()} NASS OAU — All rights reserved.
+            &copy; {new Date().getFullYear()} NASS OAU. All rights reserved.
           </p>
-          <p className="font-mono text-xs text-olive/70">// Science. Legacy. Excellence.</p>
+          <p className="font-mono text-xs text-olive/70">Science. Legacy. Excellence.</p>
         </div>
       </div>
     </footer>

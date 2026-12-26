@@ -1,102 +1,97 @@
-// AboutSnapshot — Two-column section: NASS photo on the left, NASS description on the right.
+// AboutSnapshot — Two-column section: NASS photo on the left, NASS description on the right,
+// side by side on every screen size.
 
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { RiAwardLine, RiTeamLine, RiLightbulbLine } from 'react-icons/ri'
+import { ExcellenceIcon, CommunityIcon, InnovationIcon } from '../illustrations/HighlightIcons'
 import AnimatedSection from '../shared/AnimatedSection'
-import SectionTitle from '../shared/SectionTitle'
 import AboutPhoto from '../shared/AboutPhoto'
 
 /* ─── highlights data ─── */
 const highlights = [
   {
-    icon: RiAwardLine,
-    iconColor: 'text-[#7A5F00]',
-    bgColor: 'bg-gold/15',
+    icon: ExcellenceIcon,
     title: 'Academic Excellence',
-    desc: 'Championing scholarly distinction across all science departments',
   },
   {
-    icon: RiTeamLine,
-    iconColor: 'text-olive',
-    bgColor: 'bg-olive/10',
+    icon: CommunityIcon,
     title: 'Community Impact',
-    desc: 'Building bridges between science and society through outreach programmes',
   },
   {
-    icon: RiLightbulbLine,
-    iconColor: 'text-[#7A5F00]',
-    bgColor: 'bg-gold/15',
+    icon: InnovationIcon,
     title: 'Scientific Innovation',
-    desc: 'Fostering a culture of research, discovery, and innovation',
   },
 ]
 
 
 /* ─── Main Component ─── */
+// Layout (CSS grid areas):
+//   phones/tablets:  title over everything · photo | text · the three highlights in one row
+//   desktop:         title over everything · photo | text with the highlights row under it
 export default function AboutSnapshot() {
   return (
     <section className="section-pad">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-          {/* Left column — photo */}
-          <AnimatedSection delay={0}>
-            <AboutPhoto />
+        <div
+          className="grid grid-cols-[2fr_3fr] lg:grid-cols-2 gap-x-4 sm:gap-x-8 lg:gap-x-16 gap-y-5 sm:gap-y-8 items-center
+            [grid-template-areas:'title_title'_'photo_text'_'hl_hl']
+            lg:[grid-template-areas:'title_title'_'photo_text'_'photo_hl']"
+        >
+          {/* Title — one line, spanning the photo and the text */}
+          <AnimatedSection delay={0} className="[grid-area:title] min-w-0">
+            <h2 className="font-display text-[clamp(0.8rem,4.6vw,2.25rem)] font-bold text-nass-black leading-tight whitespace-nowrap">
+              The Voice of Every NASSITE
+            </h2>
+            <div className="mt-2 sm:mt-4 h-[3px] w-10 sm:w-16 bg-gradient-to-r from-gold to-yellow-500 rounded-full" />
           </AnimatedSection>
 
-          {/* Right column — text */}
-          <AnimatedSection delay={0.15} className="flex flex-col gap-6">
-            <SectionTitle
-              label="Who We Are"
-              title="The Science Vanguard of OAU"
-              center={false}
-            />
+          {/* Photo */}
+          <AnimatedSection delay={0.05} className="[grid-area:photo] lg:self-start">
+            <AboutPhoto className="aspect-square" />
+          </AnimatedSection>
 
-            <p className="text-nass-black/50 text-base leading-relaxed -mt-4">
-              NASS OAU is the umbrella body of all NASSITES at Obafemi Awolowo University —
-              the foremost science student association at one of Nigeria's most prestigious
-              institutions. Founded on the principles of academic excellence, community impact,
-              and scientific advancement, NASS unites over 2,000 NASSITES across nine departments.
+          {/* Text */}
+          <AnimatedSection delay={0.15} className="[grid-area:text] flex flex-col gap-3 sm:gap-5 min-w-0 lg:self-end">
+            <p className="text-nass-black/60 text-xs sm:text-sm lg:text-base leading-relaxed">
+              The umbrella body of over 2,000 NASSITES across nine departments at Obafemi Awolowo University.
+              {/* Tablets and desktop have room for more */}
+              <span className="hidden sm:inline">
+                {' '}We champion academic excellence, give every science student a voice before the faculty
+                and the university, and bring the departments together through NASS Week, the departmental
+                games, outreach and research events.
+              </span>
+            </p>
+            <p className="hidden lg:block text-nass-black/60 text-base leading-relaxed">
+              Whether you study Biochemistry or Statistics, NASS is your home on campus: a place to learn,
+              lead, compete and connect with the scientists before and after you.
             </p>
 
-            {/* Highlight rows */}
-            <div className="flex flex-col gap-4 mt-2">
-              {highlights.map((item, i) => {
-                const Icon = item.icon
-                return (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: '-40px' }}
-                    transition={{ duration: 0.5, delay: 0.2 + i * 0.12, ease: 'easeOut' }}
-                    className="flex items-start gap-3"
-                  >
-                    <div className={`shrink-0 w-9 h-9 rounded-lg ${item.bgColor} flex items-center justify-center`}>
-                      <Icon size={18} className={item.iconColor} />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-nass-black text-sm leading-snug">
-                        {item.title}
-                      </p>
-                      <p className="text-nass-black/50 text-sm mt-0.5 leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </motion.div>
-                )
-              })}
-            </div>
-
-            {/* Learn More link */}
-            <Link
-              to="/about"
-              className="font-mono text-olive text-sm w-fit mt-2 hover:text-[#7A5F00] transition-all"
-            >
+            <Link to="/about" className="btn-gold w-fit !text-[11px] sm:!text-xs !px-4 !py-2 sm:!px-6 sm:!py-3">
               Learn More →
             </Link>
           </AnimatedSection>
+
+          {/* Highlights — one row of three */}
+          <div className="[grid-area:hl] grid grid-cols-3 gap-2 sm:gap-4 lg:self-start">
+            {highlights.map((item, i) => {
+              const Icon = item.icon
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.5, delay: 0.2 + i * 0.12, ease: 'easeOut' }}
+                  className="glass rounded-xl p-2.5 sm:p-4 flex flex-col items-center text-center gap-1.5 sm:gap-2 min-w-0"
+                >
+                  <Icon className="w-9 h-9 sm:w-12 sm:h-12 shrink-0" />
+                  <p className="font-semibold text-nass-black text-[11px] sm:text-sm leading-tight">
+                    {item.title}
+                  </p>
+                </motion.div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

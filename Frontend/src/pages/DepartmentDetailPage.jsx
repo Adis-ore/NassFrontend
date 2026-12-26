@@ -10,12 +10,12 @@ import { departmentBg } from '../data/images'
 import SectionTitle from '../components/shared/SectionTitle'
 import AnimatedSection from '../components/shared/AnimatedSection'
 import NotFoundPage from './NotFoundPage'
+import DeptMark from '../components/departments/DeptMark'
 import { ExcoSection, HouseSection, HonourablesSection } from '../components/leadership/Leadership'
 import { departments, getDepartment, CURRENT_SESSION } from '../data/departments'
 
 // ─── About ────────────────────────────────────────────────────────────────────
 function About({ dept }) {
-  const Icon = dept.icon
   const facts = [
     { icon: RiStackLine, label: 'Division', value: dept.category },
     { icon: RiGraduationCapLine, label: 'Programme', value: dept.programme },
@@ -24,7 +24,7 @@ function About({ dept }) {
   return (
     <div className="grid lg:grid-cols-[1.6fr_1fr] gap-10 lg:gap-14 items-start">
       <div>
-        <SectionTitle label="About the Department" title={`Studying ${dept.name}`} />
+        <SectionTitle title={`Studying ${dept.name}`} />
         <AnimatedSection className="space-y-4 -mt-4">
           {dept.about.map((p) => (
             <p key={p.slice(0, 24)} className="text-nass-black/70 leading-relaxed">{p}</p>
@@ -33,9 +33,10 @@ function About({ dept }) {
 
         <AnimatedSection delay={0.1} className="mt-8">
           <p className="font-mono text-xs uppercase tracking-widest text-olive mb-3">Key areas of study</p>
-          <div className="flex flex-wrap gap-2">
+          {/* Even grid: 2 per row on phones, 3 on wider screens; a lone last item fills its row */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1">
             {dept.focus.map((f) => (
-              <span key={f} className="text-sm text-nass-black/75 bg-gold/15 border border-gold/40 rounded-full px-3.5 py-1.5">
+              <span key={f} className="flex items-center justify-center text-center text-[13px] sm:text-sm leading-snug text-nass-black/80 bg-gold/15 border border-gold/40 rounded-xl px-3 py-2.5 min-h-[44px]">
                 {f}
               </span>
             ))}
@@ -53,7 +54,7 @@ function About({ dept }) {
             <p className="font-mono text-xs text-olive">{dept.num}</p>
             <p className="font-display font-bold text-nass-black leading-tight">{dept.name}</p>
           </div>
-          <Icon size={28} className="text-[#7A5F00]/60 ml-auto shrink-0" />
+          <DeptMark dept={dept} className="w-12 h-12 ml-auto" iconClass="w-7 h-7" />
         </div>
         <dl className="mt-6 divide-y divide-olive/15">
           {facts.map(({ icon: FIcon, label, value }) => (
@@ -122,7 +123,6 @@ export default function DepartmentDetailPage() {
           <ExcoSection
             unit={dept}
             excos={dept.excos}
-            label={`${CURRENT_SESSION} Session`}
             title="Departmental Executives"
             subtitle={`The students leading the ${dept.name} students' association this session. Tap a card to see their profile.`}
           />

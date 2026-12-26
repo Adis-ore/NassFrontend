@@ -18,6 +18,7 @@ import { HERO_BG } from '../data/images'
 import AnimatedSection from '../components/shared/AnimatedSection'
 import NotFoundPage from './NotFoundPage'
 import { EVENTS, MONTH_NAMES, TYPE_BADGE, getEvent } from '../data/events'
+import EventCover from '../components/events/EventCover'
 
 const MONTH_INDEX = Object.keys(MONTH_NAMES)
 
@@ -92,7 +93,7 @@ export default function EventDetailPage() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="bg-bg min-h-screen">
       <PageHero
-        image={HERO_BG.events}
+        image={event.image ? [event.image, HERO_BG.events] : HERO_BG.events}
         title={event.name}
         subtitle={`${event.day} ${MONTH_NAMES[event.month]} ${event.year} · ${event.location}`}
         breadcrumbs={[{ label: 'Events', href: '/events' }, { label: event.name }]}
@@ -102,6 +103,14 @@ export default function EventDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8">
           {/* About */}
           <AnimatedSection>
+            {/* The full poster / flyer, uncropped */}
+            {event.image && (
+              <EventCover
+                event={event}
+                className="w-full aspect-[16/10] rounded-2xl border border-border mb-6"
+                imgClassName="object-contain"
+              />
+            )}
             <span className={`font-mono text-xs uppercase px-2 py-0.5 rounded border ${TYPE_BADGE[event.type] ?? ''}`}>
               {event.type}
             </span>

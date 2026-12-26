@@ -32,7 +32,7 @@ function DeptTile({ dept, index }) {
     >
       <Link
         to={`/departments/${dept.slug}`}
-        aria-label={`${dept.name} — view department`}
+        aria-label={`View the ${dept.name} department`}
         className="tile-inner block w-full h-full rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5F00] focus-visible:ring-offset-2"
       >
         {/* Front */}
@@ -100,25 +100,33 @@ export default function DepartmentsPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 section-pad">
         <SectionTitle
-          label="Academic Divisions"
           title="Explore Every Discipline"
-          subtitle="Browse all nine departments under the Faculty of Science, OAU — each with its own legacy, research culture, and student community. Hover a tile for a quick look, or tap it to open the department."
+          subtitle="Browse all nine departments under the Faculty of Science, OAU, each with its own legacy, research culture, and student community. Hover a tile for a quick look, or tap it to open the department."
         />
 
         {/* Filter tabs */}
         <AnimatedSection delay={0.1}>
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          {/* One line on every screen; phones drop the word "Sciences" to fit */}
+          <div className="flex flex-nowrap items-center justify-center gap-1.5 sm:gap-2 mb-10">
             {FILTERS.map((filter) => (
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
-                className={`font-mono text-xs uppercase tracking-wide px-4 py-2 rounded-lg border transition-all duration-200 ${
+                aria-label={filter}
+                className={`font-mono text-[11px] sm:text-xs uppercase tracking-wide whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg border transition-all duration-200 ${
                   activeFilter === filter
                     ? 'bg-gold text-nass-black border-gold shadow-gold-sm'
                     : 'glass text-nass-black/60 border-olive/30 hover:text-olive'
                 }`}
               >
-                {filter}
+                {filter.endsWith(' Sciences') ? (
+                  <>
+                    {filter.replace(' Sciences', '')}
+                    <span className="hidden sm:inline"> Sciences</span>
+                  </>
+                ) : (
+                  filter
+                )}
               </button>
             ))}
           </div>

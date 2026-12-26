@@ -44,7 +44,7 @@ export default function ContactPage() {
       <PageHero
         image={HERO_BG.contact}
         title="Contact Us"
-        subtitle="Reach out to NASS OAU — we're here for the science community."
+        subtitle="Reach out to NASS OAU. We're here for the science community."
         breadcrumbs={[{ label: 'Contact' }]}
       />
 
@@ -164,7 +164,7 @@ export default function ContactPage() {
 
         {/* Feedback / Story section */}
         <AnimatedSection delay={0.1}>
-          <SectionTitle center label="Community" title="Submit a Story or Feedback" />
+          <SectionTitle center title="Submit a Story or Feedback" />
           <div className="glass rounded-2xl p-8 max-w-2xl mx-auto">
             {feedbackSubmitted ? (
               <motion.div

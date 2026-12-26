@@ -27,11 +27,6 @@ export default function NewsletterCTA() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className="relative z-10 max-w-2xl mx-auto py-20 px-4 text-center text-bg"
       >
-        {/* Label */}
-        <p className="font-mono text-xs uppercase tracking-widest opacity-70 mb-3">
-          Stay Informed
-        </p>
-
         {/* Heading */}
         <h2 className="font-display text-3xl md:text-4xl font-bold text-bg">
           Stay in the Loop
@@ -39,8 +34,7 @@ export default function NewsletterCTA() {
 
         {/* Subtext */}
         <p className="mt-4 text-bg/80 text-base leading-relaxed">
-          Get the latest NASS updates, event announcements, and science news
-          delivered straight to your inbox.
+          NASS news and events, straight to your inbox.
         </p>
 
         {/* Email form / confirmation */}
@@ -51,19 +45,20 @@ export default function NewsletterCTA() {
         ) : (
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col sm:flex-row gap-3 mt-8"
+          className="flex flex-row gap-2 sm:gap-3 mt-8"
         >
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email address"
-            className="bg-bg/20 border border-bg/30 text-bg placeholder-bg/60 rounded-lg px-4 py-3 flex-1 focus:outline-none focus:border-bg/60 transition-colors"
+            placeholder="Your email"
+            aria-label="Email address"
+            className="bg-bg/20 border border-bg/30 text-bg placeholder-bg/60 rounded-lg px-3 sm:px-4 py-3 flex-1 min-w-0 focus:outline-none focus:border-bg/60 transition-colors"
           />
           <button
             type="submit"
-            className="bg-bg text-primary font-display font-bold text-sm px-6 py-3 rounded-lg hover:shadow-glow-md transition-all whitespace-nowrap"
+            className="bg-bg text-primary font-display font-bold text-xs sm:text-sm px-4 sm:px-6 py-3 rounded-lg shrink-0 hover:shadow-glow-md transition-all whitespace-nowrap"
           >
             Subscribe
           </button>

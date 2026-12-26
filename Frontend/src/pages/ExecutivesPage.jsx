@@ -41,7 +41,6 @@ export default function ExecutivesPage() {
         <ExcoSection
           unit={faculty}
           excos={faculty.excos}
-          label={`${CURRENT_SESSION} Session`}
           title="Faculty Executives"
           subtitle="The executive council serving NASSITES across all nine departments. Tap a card to learn more and get in touch."
         />
@@ -57,7 +56,6 @@ export default function ExecutivesPage() {
         {/* Departmental Presidents */}
         <SectionTitle
           center
-          label="Faculty Voices"
           title="Departmental Presidents"
           subtitle="Each department's President leads its executive council and represents it at NASS."
         />

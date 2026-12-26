@@ -75,7 +75,7 @@ const NOTABLE_ALUMNI = [
 const TESTIMONIALS = [
   {
     quote:
-      'NASS OAU gave me more than a degree — it gave me discipline, a network, and the belief that science could change Nigeria. The skills I developed through NASS competitions and leadership roles prepared me for every challenge I have faced in my career.',
+      'NASS OAU gave me more than a degree. It gave me discipline, a network, and the belief that science could change Nigeria. The skills I developed through NASS competitions and leadership roles prepared me for every challenge I have faced in my career.',
     name: 'Dr. Olufemi Adeyemo',
     year: 2008,
     dept: 'Biochemistry',
@@ -139,7 +139,7 @@ export default function AlumniPage() {
               The NASS OAU alumni community spans decades, disciplines, and continents. From research
               labs in Geneva to boardrooms in Lagos, the bond forged through science, rigour, and
               shared ambition at Obafemi Awolowo University endures long after graduation. We are
-              scientists, engineers, doctors, entrepreneurs, and academics — united by the faculty
+              scientists, engineers, doctors, entrepreneurs, and academics, united by the faculty
               that shaped us.
             </p>
           </div>
@@ -165,7 +165,7 @@ export default function AlumniPage() {
         </AnimatedSection>
 
         {/* ── Notable Alumni ────────────────────────────────────────────── */}
-        <SectionTitle label="Distinguished Members" title="Notable Alumni" />
+        <SectionTitle title="Notable Alumni" />
         <AnimatedSection delay={0.1}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
             {NOTABLE_ALUMNI.map((alumni, i) => (
@@ -206,7 +206,7 @@ export default function AlumniPage() {
         </AnimatedSection>
 
         {/* ── Alumni Stories ────────────────────────────────────────────── */}
-        <SectionTitle label="Their Words" title="Alumni Stories" />
+        <SectionTitle title="Alumni Stories" />
         <AnimatedSection delay={0.1}>
           <div className="grid lg:grid-cols-2 gap-6 mb-20">
             {TESTIMONIALS.map((t, i) => (
@@ -234,7 +234,7 @@ export default function AlumniPage() {
         </AnimatedSection>
 
         {/* ── Alumni Directory (blurred) ────────────────────────────────── */}
-        <SectionTitle label="Network" title="Alumni Directory" />
+        <SectionTitle title="Alumni Directory" />
         <AnimatedSection delay={0.1}>
           <div className="glass rounded-2xl p-8 relative overflow-hidden mb-20">
             {/* Blurred table */}
@@ -280,7 +280,7 @@ export default function AlumniPage() {
 
         {/* ── Registration Form ─────────────────────────────────────────── */}
         <div id="register">
-          <SectionTitle label="Register" title="Join the Alumni Network" />
+          <SectionTitle title="Join the Alumni Network" />
         </div>
         <AnimatedSection delay={0.1}>
           <div className="glass rounded-2xl p-8 max-w-2xl mx-auto">

@@ -28,7 +28,7 @@ const sports = [
 export default function SportsHighlights() {
   return (
     <AnimatedSection>
-      <SectionTitle label="Athletics" title="NASS Sports" />
+      <SectionTitle title="NASS Sports" />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 

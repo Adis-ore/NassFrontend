@@ -227,7 +227,7 @@ export default function HeroSection() {
             {/* Eyebrow label */}
             <motion.div variants={itemVariants}>
               <span className="font-mono text-olive text-xs uppercase tracking-widest mb-8 block">
-                // NIGERIAN ASSOCIATION OF SCIENCE STUDENTS, OAU
+                NIGERIAN ASSOCIATION OF SCIENCE STUDENTS, OAU
               </span>
             </motion.div>
 
@@ -245,19 +245,18 @@ export default function HeroSection() {
               variants={itemVariants}
               className="font-body text-nass-black/55 text-lg max-w-xl mx-auto leading-relaxed mb-10"
             >
-              Nigerian Association of Science Students, OAU Chapter — empowering
-              the next generation of scientists.
+              Empowering the next generation of scientists.
             </motion.p>
 
             {/* CTA buttons */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+              className="flex flex-row flex-wrap items-center justify-center gap-2 min-[360px]:gap-3 sm:gap-4"
             >
-              <Link to="/departments" className="btn-gold">
+              <Link to="/departments" className="btn-gold !text-[11px] !px-4 !py-2.5 max-[359px]:!text-[10px] max-[359px]:!px-3 sm:!text-[0.8rem] sm:!px-7 sm:!py-3">
                 Explore NASS
               </Link>
-              <Link to="/blog" className="btn-ghost-gold">
+              <Link to="/blog" className="btn-ghost-gold !text-[11px] !px-4 !py-2.5 max-[359px]:!text-[10px] max-[359px]:!px-3 sm:!text-[0.8rem] sm:!px-7 sm:!py-3">
                 Latest News
               </Link>
             </motion.div>
@@ -282,7 +281,8 @@ export default function HeroSection() {
           style={{ backgroundColor: '#F5F5D6', borderColor: 'rgba(35,102,26,0.25)' }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-olive/20">
+            {/* All four stats on one line, phones included (smaller type there) */}
+            <div className="grid grid-cols-4 divide-x divide-olive/20">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -290,15 +290,15 @@ export default function HeroSection() {
                   variants={statVariants}
                   initial="hidden"
                   animate="visible"
-                  className="flex flex-col items-center justify-center gap-0.5 py-5 px-4"
+                  className="flex flex-col items-center justify-center gap-0.5 py-3 sm:py-5 px-1 sm:px-4 min-w-0"
                 >
-                  <span className="font-display text-2xl font-bold text-[#7A5F00] leading-none">
+                  <span className="font-display text-base min-[400px]:text-lg sm:text-2xl font-bold text-[#7A5F00] leading-none whitespace-nowrap">
                     {stat.value}
                   </span>
-                  <span className="font-mono text-xs text-olive uppercase tracking-wider mt-1">
+                  <span className="font-mono text-[9px] min-[400px]:text-[10px] sm:text-xs text-olive uppercase tracking-normal sm:tracking-wider mt-1 text-center leading-tight">
                     {stat.label}
                   </span>
-                  <span className="text-nass-black/30 text-xs mt-0.5 text-center">
+                  <span className="hidden sm:block text-nass-black/30 text-xs mt-0.5 text-center">
                     {stat.note}
                   </span>
                 </motion.div>

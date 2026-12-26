@@ -16,6 +16,7 @@ import { HERO_BG } from '../data/images'
 import AnimatedSection from '../components/shared/AnimatedSection'
 import SectionTitle from '../components/shared/SectionTitle'
 import { EVENTS, TYPE_BADGE } from '../data/events'
+import EventCover from '../components/events/EventCover'
 
 
 const EVENT_TYPES = ['Academic', 'Sports', 'Social', 'Cultural']
@@ -66,6 +67,11 @@ function ListView({ activeTypes }) {
                         {event.month}
                       </div>
                     </div>
+
+                    {/* Picture, when the event has one */}
+                    {event.image && (
+                      <EventCover event={event} className="w-20 h-16 sm:w-32 sm:h-24 rounded-lg flex-shrink-0" />
+                    )}
 
                     {/* Content */}
                     <div className="flex-1 min-w-0">
@@ -212,7 +218,7 @@ function CalendarView() {
             className="mt-6"
           >
             <div className="font-mono text-xs text-primary uppercase tracking-widest mb-3">
-              June {String(selectedDay).padStart(2, '0')} — Events
+              June {String(selectedDay).padStart(2, '0')}: Events
             </div>
             {selectedEvents.length > 0 ? (
               <div className="flex flex-col gap-3">
@@ -407,7 +413,7 @@ export default function EventsPage() {
 
         {/* Mobile filter (visible below lg) */}
         <div className="lg:hidden mt-10">
-          <SectionTitle label="Filter" title="Filter by Type" center={false} />
+          <SectionTitle title="Filter by Type" center={false} />
           <Sidebar activeTypes={activeTypes} setActiveTypes={setActiveTypes} />
         </div>
       </div>

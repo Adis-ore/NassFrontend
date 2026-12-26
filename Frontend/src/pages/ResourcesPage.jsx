@@ -157,7 +157,6 @@ function UploadMaterial() {
     <section id="upload" className="mt-20 scroll-mt-24">
       <SectionTitle
         center
-        label="Contribute"
         title="Upload Material"
         subtitle="Have past questions, notes or handouts? Share them with fellow NASSITES. Every upload is reviewed by NASS before it appears in the app."
       />

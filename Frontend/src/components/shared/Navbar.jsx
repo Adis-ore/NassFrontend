@@ -173,7 +173,6 @@ export default function Navbar() {
                   </NavLink>
                 ))}
                 <div className="mt-2 border-t border-olive/20 pt-2">
-                  <p className="px-4 py-2 font-mono text-xs text-nass-black/30 uppercase tracking-wider">// About</p>
                   {aboutLinks.map((l) => (
                     <Link
                       key={l.href}

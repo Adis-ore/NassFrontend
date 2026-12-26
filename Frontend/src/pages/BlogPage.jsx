@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  RiArticleLine,
   RiArrowRightLine,
   RiArrowLeftSLine,
   RiArrowRightSLine,
@@ -12,6 +11,7 @@ import {
 } from 'react-icons/ri'
 
 import PageHero from '../components/shared/PageHero'
+import PostCover from '../components/blog/PostCover'
 import { HERO_BG } from '../data/images'
 import AnimatedSection from '../components/shared/AnimatedSection'
 import SectionTitle from '../components/shared/SectionTitle'
@@ -21,15 +21,6 @@ import { BLOG_POSTS } from '../data/posts'
 const MotionLink = motion(Link)
 
 const FILTERS = ['All', 'Academic', 'Events', 'Science News', 'Sports', 'Announcements']
-
-// Gradient accent palettes for card placeholders, cycled by index
-const CARD_GRADIENTS = [
-  'from-primary/20 to-secondary/10',
-  'from-secondary/20 to-primary/10',
-  'from-gold/20 to-primary/10',
-  'from-primary/15 to-[#7a9bb5]/10',
-  'from-secondary/15 to-gold/10',
-]
 
 // Category badge colour mapping
 const categoryColor = {
@@ -44,7 +35,7 @@ function CategoryBadge({ category }) {
   const colors = categoryColor[category] || 'text-text-muted border-white/10'
   return (
     <span
-      className={`font-mono text-[10px] uppercase tracking-widest border rounded-full px-2.5 py-0.5 inline-block ${colors}`}
+      className={`font-mono text-[10px] uppercase tracking-widest border rounded-full px-2.5 py-0.5 inline-block self-start w-fit ${colors}`}
     >
       {category}
     </span>
@@ -92,9 +83,8 @@ export default function BlogPage() {
 
       <div className="max-w-7xl mx-auto px-4 section-pad">
         <SectionTitle
-          label="Latest Stories"
           title="From the Science Community"
-          subtitle="News, announcements, academic highlights, and more — all in one place."
+          subtitle="News, announcements, academic highlights, and more, all in one place."
         />
 
         {/* Featured post — only shown when filter is All */}
@@ -106,9 +96,7 @@ export default function BlogPage() {
             >
               <div className="flex flex-col md:flex-row">
                 {/* Image placeholder */}
-                <div className="md:w-2/5 min-h-[220px] bg-gradient-to-br from-primary/20 to-card flex items-center justify-center flex-shrink-0">
-                  <RiArticleLine size={80} className="text-primary/20" />
-                </div>
+                <PostCover post={featuredPost} className="md:w-2/5 min-h-[220px]" iconClass="w-20 h-20" />
 
                 {/* Content */}
                 <div className="p-8 flex flex-col justify-center gap-3">
@@ -122,7 +110,7 @@ export default function BlogPage() {
                     <span className="flex items-center gap-1">
                       <RiUserLine size={12} />
                       {featuredPost.author}
-                      <span className="text-primary/60">— {featuredPost.authorDept}</span>
+                      <span className="text-primary/60">· {featuredPost.authorDept}</span>
                     </span>
                     <span className="flex items-center gap-1">
                       <RiCalendarLine size={12} />
@@ -190,13 +178,7 @@ export default function BlogPage() {
                 className="glass rounded-xl overflow-hidden border border-white/5 hover:border-primary/30 transition-colors duration-300 flex flex-col group"
               >
                 {/* Image placeholder */}
-                <div
-                  className={`h-40 bg-gradient-to-br ${
-                    CARD_GRADIENTS[i % CARD_GRADIENTS.length]
-                  } flex items-center justify-center`}
-                >
-                  <RiArticleLine size={40} className="text-primary/20" />
-                </div>
+                <PostCover post={post} className="h-40" iconClass="w-10 h-10" />
 
                 {/* Content */}
                 <div className="p-5 flex flex-col gap-2 flex-1">

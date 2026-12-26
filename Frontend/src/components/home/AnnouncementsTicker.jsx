@@ -3,12 +3,12 @@
 import { RiMegaphoneLine } from 'react-icons/ri'
 
 const announcements = [
-  'NASS Week 2025 Registration Now Open — Apply Before May 30th',
-  'Science Quiz Championship — Physics vs Chemistry | June 5th, Senate Building',
+  'NASS Week 2025 Registration Now Open: Apply Before May 30th',
+  'Science Quiz Championship: Physics vs Chemistry | June 5th, Senate Building',
   'New Resource Upload: 2024/2025 Past Questions Now Available',
-  'Departmental Games Registration Deadline — June 10th',
-  'NASS Annual Dinner & Awards Night — July 15th, UITH Conference Hall',
-  'Alumni Mentorship Programme — 30 Alumni Mentors Confirmed',
+  'Departmental Games Registration Deadline: June 10th',
+  'NASS Annual Dinner & Awards Night: July 15th, UITH Conference Hall',
+  'Alumni Mentorship Programme: 30 Alumni Mentors Confirmed',
 ]
 
 function TickerItem({ text }) {

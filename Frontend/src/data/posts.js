@@ -1,11 +1,13 @@
 // Blog posts — shared by the home page, /blog and /blog/:slug. Managed in the admin (Blog) once
-// the backend is connected. SAMPLE CONTENT.
+// the backend is connected. `cover` is the post's picture (the admin's "Cover image").
+// SAMPLE CONTENT: the sample posts reuse site photos from /images/bg/ to preview the layout.
 export const BLOG_POSTS = [
   {
     id: 1,
     slug: 'nass-science-symposium-2025',
+    cover: '/images/bg/executives.jpg',
     category: 'Academic',
-    title: 'NASS Holds Annual Science Symposium — Groundbreaking Research Presented',
+    title: 'NASS Holds Annual Science Symposium: Groundbreaking Research Presented',
     date: 'May 15, 2025',
     author: 'Adebayo Okon',
     authorDept: 'Physics',
@@ -16,6 +18,7 @@ export const BLOG_POSTS = [
   {
     id: 2,
     slug: 'chemistry-wins-research-grant',
+    cover: '/images/bg/gallery.jpg',
     category: 'Science News',
     title: 'OAU Chemistry Department Wins National Research Grant Worth N5 Million',
     date: 'May 8, 2025',
@@ -28,8 +31,9 @@ export const BLOG_POSTS = [
   {
     id: 3,
     slug: 'nass-week-2025-theme',
+    cover: '/images/bg/home-hero.jpg',
     category: 'Events',
-    title: 'NASS Week 2025 Theme Unveiled — "Science Without Borders"',
+    title: 'NASS Week 2025 Theme Unveiled: "Science Without Borders"',
     date: 'April 28, 2025',
     author: 'Emeka Nwosu',
     authorDept: 'Computer Science',
@@ -40,6 +44,7 @@ export const BLOG_POSTS = [
   {
     id: 4,
     slug: 'departmental-games-preview',
+    cover: '/images/bg/sports.jpg',
     category: 'Sports',
     title: 'Departmental Games 2025: Who Will Claim the Overall Trophy?',
     date: 'April 20, 2025',
@@ -52,6 +57,7 @@ export const BLOG_POSTS = [
   {
     id: 5,
     slug: 'microbiology-outreach',
+    cover: '/images/bg/contact.jpg',
     category: 'Announcements',
     title: 'Microbiology Students Conduct Free Health Screening in Ile-Ife',
     date: 'April 12, 2025',
@@ -64,8 +70,9 @@ export const BLOG_POSTS = [
   {
     id: 6,
     slug: 'alumni-mentorship-programme',
+    cover: '/images/bg/alumni.jpg',
     category: 'Academic',
-    title: 'NASS Launches Alumni Mentorship Programme — 30 Alumni Mentors Confirmed',
+    title: 'NASS Launches Alumni Mentorship Programme: 30 Alumni Mentors Confirmed',
     date: 'April 5, 2025',
     author: 'Adaeze Nwofor',
     authorDept: 'Biology',
